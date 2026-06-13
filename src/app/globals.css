@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  --lf-canvas: #050714;
+  --lf-surface: #0b0f23;
+  --lf-panel: #0e1428;
+  --lf-elevated: #131a33;
+  --lf-border: rgba(99, 102, 241, 0.18);
+  --lf-accent: #22d3ee;
+  --lf-accent-2: #a855f7;
+  --lf-accent-soft: rgba(34, 211, 238, 0.16);
+  --lf-text: #e2e8f0;
+  --lf-muted: #94a3b8;
+}
+
+@theme inline {
+  --color-lf-canvas: var(--lf-canvas);
+  --color-lf-surface: var(--lf-surface);
+  --color-lf-panel: var(--lf-panel);
+  --color-lf-elevated: var(--lf-elevated);
+  --color-lf-border: var(--lf-border);
+  --color-lf-accent: var(--lf-accent);
+  --color-lf-accent-2: var(--lf-accent-2);
+  --color-lf-muted: var(--lf-muted);
+  --font-sans: var(--font-sarabun), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--lf-canvas);
+  color: var(--lf-text);
+}
+
+/* Subtle dotted aurora background used across the app shell */
+.lf-aurora {
+  background:
+    radial-gradient(1100px 600px at 12% -10%, rgba(34, 211, 238, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 110% 5%, rgba(168, 85, 247, 0.08), transparent 65%),
+    radial-gradient(700px 400px at 50% 110%, rgba(59, 130, 246, 0.07), transparent 60%),
+    var(--lf-canvas);
+}
+
+/* Glassmorphism card surface (used for control panels) */
+.lf-glass {
+  background: linear-gradient(180deg, rgba(20, 27, 56, 0.7) 0%, rgba(11, 15, 34, 0.78) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+@keyframes lf-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes lf-bar {
+  0% {
+    width: 18%;
+    margin-left: 0%;
+  }
+  50% {
+    width: 55%;
+    margin-left: 22%;
+  }
+  100% {
+    width: 18%;
+    margin-left: 82%;
+  }
+}
+
+/* ----------- Overlay primitives ------------ */
+/* Pop a digit / counter on change */
+@keyframes lf-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.lf-anim-pop {
+  animation: lf-pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Pulse glow ring around the win card */
+@keyframes lf-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 var(--lf-pulse-color, rgba(34, 211, 238, 0.55));
+  }
+  100% {
+    box-shadow: 0 0 0 28px rgba(34, 211, 238, 0);
+  }
+}
+.lf-anim-pulse {
+  animation: lf-pulse-ring 700ms ease-out;
+}
+
+/* Floating +N / -N text */
+@keyframes lf-float {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-58px) scale(1.05);
+  }
+}
+.lf-anim-float {
+  animation: lf-float 1100ms ease-out forwards;
+}
+
+/* Shake overlay (red on minus) */
+@keyframes lf-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.lf-anim-shake {
+  animation: lf-shake 380ms ease-in-out;
+}
+
+/* Confetti dots that drop from the card */
+@keyframes lf-confetti {
+  0% {
+    opacity: 1;
+    transform: translate3d(var(--cx, 0), -8px, 0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--cx, 0), 140px, 0) rotate(360deg);
+  }
+}
+.lf-anim-confetti {
+  animation: lf-confetti 1100ms ease-in forwards;
+}
+
+/* Slow rising particles for the win overlay background */
+@keyframes lf-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0) scale(0.6);
+  }
+  20% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 12px), -180px, 0) scale(1);
+  }
+}
+.lf-anim-rise {
+  animation: lf-rise var(--rise-duration, 6s) linear infinite;
+  animation-delay: var(--rise-delay, 0s);
+}
+
+/* Soft glow card border, animated on hover */
+@keyframes lf-glow-breath {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.15); }
+  50% { box-shadow: 0 0 24px 6px rgba(34, 211, 238, 0.25); }
+}
+.lf-anim-breath {
+  animation: lf-glow-breath 3.6s ease-in-out infinite;
+}
+
+/* Slide / fade in for alert cards */
+@keyframes lf-slide-up {
+  0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.lf-anim-slide-up {
+  animation: lf-slide-up 320ms ease-out;
+}
+
+/* Hide scrollbars for the sidebar/list rails */
+.lf-no-scrollbar::-webkit-scrollbar { display: none; }
+.lf-no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
