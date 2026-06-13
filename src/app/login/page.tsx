@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { isDiscordLoginMode } from "@/lib/auth-gate";
 import { LoginClientSuspense } from "./login-client";
 

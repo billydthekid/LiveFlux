@@ -3,9 +3,8 @@ import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { isAuthGateEnabled } from "@/lib/auth-gate";
 
-const gate = isAuthGateEnabled();
-
 export async function middleware(req: NextRequest) {
+  const gate = isAuthGateEnabled();
   if (!gate) {
     return NextResponse.next();
   }
